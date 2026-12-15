@@ -5,24 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ data.name }} | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
 
   <!-- Navbar -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand"><span>LG</span> {{ data.short_name }}</a>
       <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#journey">Education</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#journey" data-nav="journey">Education</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
@@ -32,216 +31,255 @@
   </header>
 
   <!-- Hero Section -->
-  <section id="home" class="hero container">
-    <div class="hero-grid">
-      <div class="hero-content reveal">
-        <span class="badge">Available for Entry-Level Roles • 2027 Batch</span>
-        <h1>Hello, I'm <span class="accent-name">{{ data.name }}</span></h1>
-        <h2 class="typing-line">
+  <section id="home" class="hero">
+    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge hero-stagger" style="--delay: 0.06s">Available for Entry-Level Roles • 2027 Batch</span>
+        <h1 class="hero-stagger" style="--delay: 0.14s">
+          Hello, I'm <span class="accent-name">{{ data.name }}</span>
+        </h1>
+        <h2 class="typing-line hero-stagger" style="--delay: 0.24s">
           <span id="roleRotator">{{ data.roles[0] }}</span><span class="cursor">|</span>
         </h2>
-        <p class="hero-desc">{{ data.summary }}</p>
-        <div class="hero-actions">
+        <p class="hero-desc hero-stagger" style="--delay: 0.34s">{{ data.summary }}</p>
+        <div class="hero-actions hero-stagger" style="--delay: 0.44s">
           <a href="#projects" class="btn btn-primary">Explore Projects</a>
           <a href="{{ data.github }}" target="_blank" rel="noopener" class="btn btn-outline">GitHub Profile</a>
         </div>
+        <div class="hero-meta hero-stagger" style="--delay: 0.54s">
+          <span>Python &amp; Flask</span>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>Power BI</span>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>MySQL &amp; SQLite</span>
+        </div>
       </div>
 
-      <div class="hero-visual reveal">
-        <div class="portrait-glow"></div>
-        <div class="portrait-frame">
+      <div class="hero-visual">
+        <div class="studio-rim" aria-hidden="true"></div>
+        <div class="portrait-stage" id="portraitParallax">
           <img
-            src="{{ url_for('static', filename='images/profile.jpg') }}"
+            src="{{ url_for('static', filename='images/profile-studio.webp') }}"
             alt="{{ data.name }}"
             class="hero-portrait"
+            width="1024"
+            height="945"
+            fetchpriority="high"
+            decoding="async"
           />
-        </div>
-        <div class="floating-pills portrait-pills">
-          <span class="pill">Python &amp; Flask</span>
-          <span class="pill">Power BI</span>
-          <span class="pill">MySQL &amp; SQLite</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- About Section -->
-  <section id="about" class="section container">
-    <div class="section-header reveal">
-      <span class="section-tag">About Me</span>
-      <h2>Analytical Mindset &amp; Clean Code</h2>
-    </div>
-    <div class="glass-card about-grid reveal">
-      <div>
-        <p>{{ data.summary }}</p>
-        <p class="mt-1">
-          Based in <strong>{{ data.location }}</strong>, I enjoy turning raw datasets into clear Power BI dashboards and building practical Python/Flask web applications.
-        </p>
+  <section id="about" class="section section-band">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">About Me</span>
+        <h2>Analytical Mindset &amp; Clean Code</h2>
       </div>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <span class="stat-num">7.30</span>
-          <span class="stat-label">B.Tech CGPA</span>
+      <div class="glass-card about-grid">
+        <div class="about-copy reveal" style="--reveal-delay: 0.08s">
+          <p>{{ data.summary }}</p>
+          <p class="mt-1">
+            Based in <strong>{{ data.location }}</strong>, I enjoy turning raw datasets into clear Power BI dashboards and building practical Python/Flask web applications.
+          </p>
         </div>
-        <div class="stat-box">
-          <span class="stat-num">50+</span>
-          <span class="stat-label">Catalog Books DB</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-num">3+</span>
-          <span class="stat-label">Certifications</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-num">2027</span>
-          <span class="stat-label">Graduation</span>
+        <div class="stats-grid reveal" style="--reveal-delay: 0.18s">
+          <div class="stat-box">
+            <span class="stat-num">7.30</span>
+            <span class="stat-label">B.Tech CGPA</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">50+</span>
+            <span class="stat-label">Catalog Books DB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">3+</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">2027</span>
+            <span class="stat-label">Graduation</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Projects Section -->
-  <section id="projects" class="section container">
-    <div class="section-header reveal">
-      <span class="section-tag">Featured Work</span>
-      <h2>Projects I've Built</h2>
-    </div>
-    <div class="projects-grid">
-      {% for project in data.projects %}
-      <article class="glass-card project-card reveal">
-        <div class="project-top">
-          <span class="project-num">{{ project.number }}</span>
-          <span class="project-cat">{{ project.category }}</span>
-        </div>
-        <h3>{{ project.title }}</h3>
-        <p>{{ project.description }}</p>
-        <ul class="feature-list">
-          {% for item in project.highlights %}
-          <li>{{ item }}</li>
-          {% endfor %}
-        </ul>
-        <div class="tech-tags">
-          {% for tech in project.tech %}
-          <span>{{ tech }}</span>
-          {% endfor %}
-        </div>
-        <div class="project-footer">
-          <a href="{{ project.github }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View Source Code →</a>
-        </div>
-      </article>
-      {% endfor %}
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Featured Work</span>
+        <h2>Projects I've Built</h2>
+      </div>
+      <div class="projects-grid">
+        {% for project in data.projects %}
+        <article class="glass-card project-card reveal" style="--reveal-delay: {{ loop.index0 * 0.1 }}s">
+          <div class="project-preview" aria-hidden="true">
+            <div class="project-preview-inner">
+              <div class="preview-bar">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-meta">
+                <span class="preview-badge">{{ project.category }}</span>
+                <span class="preview-index">#{{ project.number }}</span>
+              </div>
+              <div class="preview-stack">
+                {% for tech in project.tech[:3] %}
+                <span>{{ tech }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="project-num">{{ project.number }}</span>
+              <span class="project-cat">{{ project.category }}</span>
+            </div>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <ul class="feature-list">
+              {% for item in project.highlights %}
+              <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+            <div class="tech-tags">
+              {% for tech in project.tech %}
+              <span>{{ tech }}</span>
+              {% endfor %}
+            </div>
+            <div class="project-footer">
+              <a href="{{ project.github }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View Source Code →</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
     </div>
   </section>
 
   <!-- Education & Certifications -->
-  <section id="journey" class="section container">
-    <div class="section-header reveal">
-      <span class="section-tag">Credentials</span>
-      <h2>Education, Certifications &amp; Activities</h2>
-    </div>
-
-    <div class="tab-buttons reveal">
-      <button class="tab-btn active" data-tab="education">Education</button>
-      <button class="tab-btn" data-tab="certifications">Certifications</button>
-      <button class="tab-btn" data-tab="activities">Activities</button>
-    </div>
-
-    <div class="tab-panel active reveal" id="tab-education">
-      <div class="timeline">
-        {% for edu in data.education %}
-        <div class="glass-card timeline-item">
-          <span class="time-badge">{{ edu.period }}</span>
-          <h3>{{ edu.degree }}</h3>
-          <p>{{ edu.institution }}</p>
-          <strong class="accent-text">{{ edu.score }}</strong>
-        </div>
-        {% endfor %}
+  <section id="journey" class="section section-band">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Credentials</span>
+        <h2>Education, Certifications &amp; Activities</h2>
       </div>
-    </div>
 
-    <div class="tab-panel" id="tab-certifications">
-      <div class="timeline">
-        {% for cert in data.certifications %}
-        <div class="glass-card timeline-item">
-          <span class="time-badge">{{ cert.date }}</span>
-          <h3>{{ cert.title }}</h3>
-          <p>{{ cert.issuer }}</p>
-        </div>
-        {% endfor %}
+      <div class="tab-buttons reveal" style="--reveal-delay: 0.08s">
+        <button class="tab-btn active" data-tab="education">Education</button>
+        <button class="tab-btn" data-tab="certifications">Certifications</button>
+        <button class="tab-btn" data-tab="activities">Activities</button>
       </div>
-    </div>
 
-    <div class="tab-panel" id="tab-activities">
-      <div class="timeline">
-        {% for act in data.activities %}
-        <div class="glass-card timeline-item">
-          <span class="time-badge">{{ act.date }}</span>
-          <h3>{{ act.title }}</h3>
-          <p>{{ act.detail }}</p>
+      <div class="tab-panel active" id="tab-education">
+        <div class="timeline">
+          {% for edu in data.education %}
+          <div class="glass-card timeline-item reveal" style="--reveal-delay: {{ loop.index0 * 0.1 }}s">
+            <span class="time-badge">{{ edu.period }}</span>
+            <h3>{{ edu.degree }}</h3>
+            <p>{{ edu.institution }}</p>
+            <strong class="accent-text">{{ edu.score }}</strong>
+          </div>
+          {% endfor %}
         </div>
-        {% endfor %}
+      </div>
+
+      <div class="tab-panel" id="tab-certifications">
+        <div class="timeline">
+          {% for cert in data.certifications %}
+          <div class="glass-card timeline-item reveal" style="--reveal-delay: {{ loop.index0 * 0.1 }}s">
+            <span class="time-badge">{{ cert.date }}</span>
+            <h3>{{ cert.title }}</h3>
+            <p>{{ cert.issuer }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-activities">
+        <div class="timeline">
+          {% for act in data.activities %}
+          <div class="glass-card timeline-item reveal" style="--reveal-delay: {{ loop.index0 * 0.1 }}s">
+            <span class="time-badge">{{ act.date }}</span>
+            <h3>{{ act.title }}</h3>
+            <p>{{ act.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Skills Section -->
-  <section id="skills" class="section container">
-    <div class="section-header reveal">
-      <span class="section-tag">Tech Stack</span>
-      <h2>Skills &amp; Interests</h2>
-    </div>
-    <div class="skills-grid reveal">
-      {% for category, items in data.skills.items() %}
-      <div class="glass-card skill-card">
-        <h3>{{ category }}</h3>
-        <div class="tech-tags">
-          {% for skill in items %}
-          <span>{{ skill }}</span>
-          {% endfor %}
-        </div>
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Tech Stack</span>
+        <h2>Skills &amp; Interests</h2>
       </div>
-      {% endfor %}
-    </div>
+      <div class="skills-grid">
+        {% for category, items in data.skills.items() %}
+        <div class="glass-card skill-card reveal" style="--reveal-delay: {{ loop.index0 * 0.08 }}s">
+          <h3>{{ category }}</h3>
+          <div class="tech-tags">
+            {% for skill in items %}
+            <span>{{ skill }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
 
-    <div class="glass-card extra-bar reveal">
-      <div><strong>Hobbies:</strong> {{ data.hobbies | join(' • ') }}</div>
-      <div><strong>Languages:</strong> {{ data.languages | join(' • ') }}</div>
+      <div class="glass-card extra-bar reveal" style="--reveal-delay: 0.18s">
+        <div><strong>Hobbies:</strong> {{ data.hobbies | join(' • ') }}</div>
+        <div><strong>Languages:</strong> {{ data.languages | join(' • ') }}</div>
+      </div>
     </div>
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="section container">
-    <div class="section-header reveal">
-      <span class="section-tag">Get In Touch</span>
-      <h2>Let's Connect</h2>
-    </div>
-    <div class="contact-grid reveal">
-      <div class="glass-card contact-info">
-        <h3>Contact Details</h3>
-        <p><strong>Email:</strong> <span id="emailText">{{ data.email }}</span></p>
-        <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">Copy Email</button>
-        <p class="mt-1"><strong>Phone:</strong> {{ data.phone }}</p>
-        <p><strong>Location:</strong> {{ data.location }}</p>
-        <p><strong>GitHub:</strong> <a href="{{ data.github }}" target="_blank" rel="noopener">lokeshgonnabathula-sudo</a></p>
+  <section id="contact" class="section section-band">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Get In Touch</span>
+        <h2>Let's Connect</h2>
       </div>
+      <div class="contact-grid">
+        <div class="glass-card contact-info reveal" style="--reveal-delay: 0.08s">
+          <h3>Contact Details</h3>
+          <p><strong>Email:</strong> <span id="emailText">{{ data.email }}</span></p>
+          <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">Copy Email</button>
+          <p class="mt-1"><strong>Phone:</strong> {{ data.phone }}</p>
+          <p><strong>Location:</strong> {{ data.location }}</p>
+          <p><strong>GitHub:</strong> <a href="{{ data.github }}" target="_blank" rel="noopener">lokeshgonnabathula-sudo</a></p>
+        </div>
 
-      <form class="glass-card contact-form" id="contactForm">
-        <input type="text" name="name" placeholder="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" required />
-        <input type="text" name="subject" placeholder="Subject" required />
-        <textarea name="message" rows="4" placeholder="Write your message..." required></textarea>
-        <button type="submit" class="btn btn-primary">Send Message</button>
-        <p id="formFeedback" class="feedback-msg"></p>
-      </form>
+        <form class="glass-card contact-form reveal" style="--reveal-delay: 0.16s" id="contactForm">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <input type="text" name="subject" placeholder="Subject" required />
+          <textarea name="message" rows="4" placeholder="Write your message..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="formFeedback" class="feedback-msg"></p>
+        </form>
+      </div>
     </div>
   </section>
 
-  <footer class="footer">
-    <p>© 2026 {{ data.name }} • Built with Python &amp; Flask</p>
+  <footer class="footer reveal">
+    <div class="container">
+      <p>© 2026 {{ data.name }} • Built with Python &amp; Flask</p>
+    </div>
   </footer>
 
   <script>
     window.PORTFOLIO_ROLES = {{ data.roles | tojson }};
   </script>
-  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
 </body>
 </html>
