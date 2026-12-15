@@ -44,17 +44,17 @@
         </div>
       </div>
 
-      <div class="hero-card tilt-card reveal">
-        <div class="avatar-ring">
+      <div class="hero-visual reveal">
+        <div class="portrait-glow"></div>
+        <div class="portrait-orb"></div>
+        <div class="portrait-frame">
           <img
             src="{{ url_for('static', filename='images/profile.jpg') }}"
             alt="{{ data.name }}"
-            class="avatar-photo"
+            class="hero-portrait"
           />
         </div>
-        <h3>{{ data.name }}</h3>
-        <p class="muted">B.Tech CSE (Data Science)</p>
-        <div class="floating-pills">
+        <div class="floating-pills portrait-pills">
           <span class="pill">Python &amp; Flask</span>
           <span class="pill">Power BI</span>
           <span class="pill">MySQL &amp; SQLite</span>
