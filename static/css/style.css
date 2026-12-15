@@ -111,12 +111,16 @@ h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.15; }
 
 .hero-card { text-align: center; }
 .avatar-ring {
-  width: 110px; height: 110px; margin: 0 auto 1rem; border-radius: 50%;
+  width: 128px; height: 128px; margin: 0 auto 1rem; border-radius: 50%;
   padding: 4px; background: linear-gradient(135deg, var(--primary), var(--secondary));
 }
 .avatar-core {
   width: 100%; height: 100%; border-radius: 50%; background: #0f172a;
   display: grid; place-items: center; font-size: 2rem; font-weight: 800; color: var(--primary);
+}
+.avatar-photo {
+  width: 100%; height: 100%; border-radius: 50%;
+  object-fit: cover; object-position: center 15%; display: block;
 }
 .floating-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.2rem; }
 .pill {
