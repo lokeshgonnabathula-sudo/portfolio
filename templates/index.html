@@ -17,14 +17,17 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand"><span>LG</span> {{ data.short_name }}</a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#journey">Education</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
     </div>
   </header>
 
@@ -33,7 +36,7 @@
     <div class="hero-grid">
       <div class="hero-content reveal">
         <span class="badge">Available for Entry-Level Roles • 2027 Batch</span>
-        <h1>Hello, I'm <span class="gradient-text">{{ data.name }}</span></h1>
+        <h1>Hello, I'm <span class="accent-name">{{ data.name }}</span></h1>
         <h2 class="typing-line">
           <span id="roleRotator">{{ data.roles[0] }}</span><span class="cursor">|</span>
         </h2>
@@ -46,7 +49,6 @@
 
       <div class="hero-visual reveal">
         <div class="portrait-glow"></div>
-        <div class="portrait-orb"></div>
         <div class="portrait-frame">
           <img
             src="{{ url_for('static', filename='images/profile.jpg') }}"
@@ -105,7 +107,7 @@
     </div>
     <div class="projects-grid">
       {% for project in data.projects %}
-      <article class="glass-card project-card tilt-card reveal">
+      <article class="glass-card project-card reveal">
         <div class="project-top">
           <span class="project-num">{{ project.number }}</span>
           <span class="project-cat">{{ project.category }}</span>
@@ -189,7 +191,7 @@
     </div>
     <div class="skills-grid reveal">
       {% for category, items in data.skills.items() %}
-      <div class="glass-card skill-card tilt-card">
+      <div class="glass-card skill-card">
         <h3>{{ category }}</h3>
         <div class="tech-tags">
           {% for skill in items %}
