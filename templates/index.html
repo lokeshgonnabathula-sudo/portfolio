@@ -6,10 +6,41 @@
   <title>{{ data.name }} | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("has-preloader");
+    } else {
+      document.documentElement.classList.add("site-ready");
+    }
+  </script>
 </head>
 <body>
+  <!-- Welcome Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <span class="preloader-corner tl"></span>
+    <span class="preloader-corner tr"></span>
+    <span class="preloader-corner bl"></span>
+    <span class="preloader-corner br"></span>
+
+    <div class="preloader-welcome" aria-hidden="true">
+      <span>W</span><span>E</span><span>L</span><span>C</span><span>O</span><span>M</span><span>E</span>
+    </div>
+
+    <div class="preloader-center">
+      <div class="preloader-first">LOKESH</div>
+      <div class="preloader-last">GONNABATHULA</div>
+    </div>
+
+    <div class="preloader-loader">
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-percent" id="preloaderPercent">0%</div>
+    </div>
+  </div>
+
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Navbar -->

@@ -1,5 +1,46 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// 0. Welcome Preloader Sequence
+const preloader = document.getElementById("preloader");
+const preloaderBar = document.getElementById("preloaderBar");
+const preloaderPercent = document.getElementById("preloaderPercent");
+
+function finishPreloader() {
+  document.documentElement.classList.add("site-ready");
+  document.documentElement.classList.remove("has-preloader");
+  if (!preloader) return;
+  preloader.classList.add("is-done");
+  setTimeout(() => {
+    preloader.style.display = "none";
+  }, 650);
+}
+
+if (preloader && !reducedMotion && document.documentElement.classList.contains("has-preloader")) {
+  const duration = 1450;
+  const start = performance.now();
+
+  const stepPreloader = (now) => {
+    const elapsed = now - start;
+    const t = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 2.4);
+    const pct = Math.round(eased * 100);
+
+    if (preloaderBar) preloaderBar.style.width = `${pct}%`;
+    if (preloaderPercent) preloaderPercent.textContent = `${pct}%`;
+
+    if (t < 1) {
+      requestAnimationFrame(stepPreloader);
+    } else {
+      setTimeout(finishPreloader, 220);
+    }
+  };
+  requestAnimationFrame(stepPreloader);
+} else {
+  document.documentElement.classList.add("site-ready");
+  document.documentElement.classList.remove("has-preloader");
+  if (preloader) preloader.style.display = "none";
+}
+
 // 1. Scroll Progress Bar & Navbar Scroll State
 const navbar = document.getElementById("navbar");
 const scrollProgress = document.getElementById("scrollProgress");
